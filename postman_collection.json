@@ -1,0 +1,116 @@
+{
+  "info": {
+    "name": "Flask CRUD API – Tasks",
+    "description": "Week 2 mini project – Task Manager REST API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "base_url", "value": "http://localhost:5000/api/v1" },
+    { "key": "task_id",  "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Health – GET /",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/tasks"
+      }
+    },
+    {
+      "name": "CREATE task",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Set up Flask project\",\n  \"description\": \"Initialise the repo and install dependencies\",\n  \"status\": \"in_progress\",\n  \"priority\": \"high\"\n}"
+        }
+      }
+    },
+    {
+      "name": "GET all tasks",
+      "request": {
+        "method": "GET",
+        "url": {
+          "raw": "{{base_url}}/tasks?page=1&per_page=10",
+          "query": [
+            { "key": "page",     "value": "1"  },
+            { "key": "per_page", "value": "10" },
+            { "key": "status",   "value": "",  "disabled": true },
+            { "key": "priority", "value": "",  "disabled": true }
+          ]
+        }
+      }
+    },
+    {
+      "name": "GET task by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/tasks/{{task_id}}"
+      }
+    },
+    {
+      "name": "UPDATE task (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/tasks/{{task_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Set up Flask project (updated)\",\n  \"description\": \"Done! All deps installed.\",\n  \"status\": \"completed\",\n  \"priority\": \"high\"\n}"
+        }
+      }
+    },
+    {
+      "name": "PATCH task (partial)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/tasks/{{task_id}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status\": \"completed\"\n}"
+        }
+      }
+    },
+    {
+      "name": "DELETE task",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/tasks/{{task_id}}"
+      }
+    },
+    {
+      "name": "ERROR – missing title",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"description\": \"No title provided\"\n}"
+        }
+      }
+    },
+    {
+      "name": "ERROR – invalid status",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{base_url}}/tasks",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Bad status test\",\n  \"status\": \"done\"\n}"
+        }
+      }
+    },
+    {
+      "name": "ERROR – task not found",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/tasks/99999"
+      }
+    }
+  ]
+}
